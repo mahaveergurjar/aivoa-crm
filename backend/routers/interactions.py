@@ -34,10 +34,16 @@ def create_interaction(data: InteractionCreate, db: Session = Depends(get_db)):
     except Exception:
         ai_summary = "AI summary will be generated on next view (Groq rate limit)."
         
+    # Ensure no duplicates and build explicit object
     interaction = Interaction(
         id=str(uuid.uuid4()),
+        hcp_id=data.hcp_id,
+        interaction_type=data.interaction_type or "visit",
+        product_discussed=data.product_discussed or "",
+        notes=data.notes or "",
         ai_summary=ai_summary,
-        **interaction_data
+        rep_name=data.rep_name or "Field Rep",
+        interaction_date=data.interaction_date or datetime.now().strftime("%Y-%m-%d")
     )
     db.add(interaction)
     db.commit()
