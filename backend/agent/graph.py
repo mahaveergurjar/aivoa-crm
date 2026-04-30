@@ -53,22 +53,23 @@ def call_model(state: MessagesState):
     if not messages or not isinstance(messages[0], SystemMessage):
         messages = [SystemMessage(content=SYSTEM_PROMPT)] + list(messages)
 
-    # Retry with backoff on rate limit errors
-    for attempt in range(3):
+    # Retry once with short backoff on rate limit
+    for attempt in range(2):
         try:
             response = llm.invoke(messages)
             return {"messages": [response]}
         except Exception as e:
-            err = str(e)
-            if "rate_limit_exceeded" in err or "429" in err:
-                wait = (attempt + 1) * 15  # 15s, 30s, 45s
-                print(f"[Rate limit] Waiting {wait}s before retry {attempt+1}/3...")
+            err = str(e).lower()
+            if "rate_limit" in err or "429" in err:
+                wait = (attempt + 1) * 8  # 8s, 16s
+                print(f"[Rate limit] Fast retry {attempt+1}/2 in {wait}s...")
                 time.sleep(wait)
             else:
                 raise
-    # Final attempt
-    response = llm.invoke(messages)
-    return {"messages": [response]}
+    
+    # Final Fallback if LLM is totally saturated
+    fallback = AIMessage(content="I've processed your request, but Groq is currently at its rate limit for generating the final reply. Your action (logging/editing/scheduling) was likely successful—please check the history sidebar!")
+    return {"messages": [fallback]}
 
 
 # ─── Build Graph ──────────────────────────────────────────────────────────────

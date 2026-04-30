@@ -75,11 +75,8 @@ def log_interaction(
                 api_key=os.getenv("GROQ_API_KEY", ""),
             )
             prompt = (
-                f"You are a pharmaceutical CRM assistant. Summarize this HCP interaction in 2-3 sentences.\n\n"
-                f"HCP: {hcp_name} ({specialty or 'specialist'})\n"
-                f"Product: {product_discussed}\n"
-                f"Notes: {notes}\n\n"
-                f"Extract: key concerns, next steps, sentiment (positive/neutral/negative)."
+                f"Summarize this HCP interaction in 15 words. Notes: {notes}. "
+                f"Extract: sentiment and next steps."
             )
             ai_summary = llm.invoke(prompt).content
         except Exception:
