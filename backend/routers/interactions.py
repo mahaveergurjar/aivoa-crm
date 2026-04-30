@@ -16,10 +16,28 @@ def create_interaction(data: InteractionCreate, db: Session = Depends(get_db)):
     if not hcp:
         raise HTTPException(status_code=404, detail="HCP not found")
 
+    interaction_data = data.model_dump()
+    if not interaction_data.get("interaction_date"):
+        interaction_data["interaction_date"] = datetime.now().strftime("%Y-%m-%d")
+    
+    # Generate AI summary for structured log (Best effort)
+    ai_summary = ""
+    try:
+        from langchain_groq import ChatGroq
+        import os
+        llm = ChatGroq(model="llama-3.1-8b-instant", api_key=os.getenv("GROQ_API_KEY", ""))
+        prompt = (
+            f"Summarize this HCP interaction in 2-3 sentences. Notes: {data.notes}. "
+            f"Include product: {data.product_discussed}. Extract key points and sentiment."
+        )
+        ai_summary = llm.invoke(prompt).content
+    except Exception:
+        ai_summary = "AI summary will be generated on next view (Groq rate limit)."
+        
     interaction = Interaction(
         id=str(uuid.uuid4()),
-        **data.model_dump(),
-        interaction_date=data.interaction_date or datetime.now().strftime("%Y-%m-%d"),
+        ai_summary=ai_summary,
+        **interaction_data
     )
     db.add(interaction)
     db.commit()
