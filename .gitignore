@@ -1,0 +1,59 @@
+# ─── Python / Backend ────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+.Python
+env/
+venv/
+.venv/
+ENV/
+
+# Virtual environment (backend)
+backend/venv/
+backend/.venv/
+
+# SQLite database (don't commit local DB)
+*.db
+*.sqlite3
+
+# Environment variables (NEVER commit API keys)
+.env
+backend/.env
+
+# Python testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# ─── Node / Frontend ─────────────────────────────────────────────────
+node_modules/
+frontend/node_modules/
+
+# Vite build output
+dist/
+frontend/dist/
+frontend/.vite/
+
+# ─── IDE / Editor ────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ─── Logs ────────────────────────────────────────────────────────────
+*.log
+/tmp/
+logs/
+
+# ─── Misc ────────────────────────────────────────────────────────────
+.gemini/
+*.webp

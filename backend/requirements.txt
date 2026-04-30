@@ -1,0 +1,14 @@
+fastapi==0.111.0
+uvicorn[standard]==0.29.0
+sqlalchemy==2.0.30
+pydantic==2.7.1
+pydantic-settings==2.2.1
+python-dotenv==1.0.1
+langchain==0.2.1
+langchain-groq==0.1.4
+langgraph==0.1.1
+httpx==0.27.0
+python-multipart==0.0.9
+aiosqlite==0.20.0
+greenlet==3.0.3
+# For PostgreSQL support, install separately: pip install psycopg2-binary
