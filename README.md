@@ -243,4 +243,6 @@ This project was built for the **Aivoa.ai Full Stack AI Developer** assessment. 
 
 ---
 
+
+
 Built with ❤️ using AI-assisted development for Aivoa.ai
